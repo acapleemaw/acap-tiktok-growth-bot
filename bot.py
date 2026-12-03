@@ -46,9 +46,13 @@ app.add_handler(CommandHandler("track", track))
 app.add_handler(CommandHandler("ideas", ideas))
 app.add_handler(CommandHandler("help", help_command))
 
-app.run_webhook(
-    listen="0.0.0.0",
-    port=PORT,
-    url_path=TOKEN,
-    webhook_url=f"https://{HOST}/{TOKEN}"
-)
+import asyncio
+
+async def main():
+    await app.initialize()
+    await app.start()
+    await app.updater.start_polling()
+    await asyncio.Event().wait()
+
+if __name__ == "__main__":
+    asyncio.run(main())
